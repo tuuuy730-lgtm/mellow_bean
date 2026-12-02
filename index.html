@@ -7,7 +7,11 @@
   <meta name="description" content="한 잔씩 천천히 내리는 커피, MELLOW BEAN 카페">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="css/style.css">
+  <!-- 아래 순서대로 실행돼요: Supabase 라이브러리 → 연결 정보 → 공통 효과 → 메뉴 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" defer></script>
+  <script src="js/supabase-config.js" defer></script>
   <script src="js/script.js" defer></script>
+  <script src="js/menu.js" defer></script>
 </head>
 <body>
 
@@ -44,56 +48,14 @@
           <h2 class="section-title">오늘의 한 잔</h2>
         </div>
 
-        <ul class="menu-grid">
-          <li class="menu-card reveal">
-            <div class="menu-photo">
-              <img src="images/cafe-latte.jpg" alt="유리잔에 담긴 카페 라떼" loading="lazy">
-            </div>
-            <h3 class="menu-name">카페 라떼</h3>
-            <p class="menu-desc">고소한 우유와 에스프레소의 균형</p>
-            <p class="menu-price">5,500원</p>
-          </li>
-          <li class="menu-card reveal">
-            <div class="menu-photo">
-              <img src="images/latte-with-cookie.jpg" alt="라떼아트를 올린 라떼와 초코칩 쿠키" loading="lazy">
-            </div>
-            <h3 class="menu-name">라떼 &amp; 쿠키 세트</h3>
-            <p class="menu-desc">따뜻한 라떼와 수제 초코칩 쿠키</p>
-            <p class="menu-price">7,500원</p>
-          </li>
-          <li class="menu-card reveal">
-            <div class="menu-photo">
-              <img src="images/hand-drip-coffee.jpg" alt="핸드드립으로 내리는 커피" loading="lazy">
-            </div>
-            <h3 class="menu-name">핸드드립 커피</h3>
-            <p class="menu-desc">한 잔씩 천천히 내리는 싱글 오리진</p>
-            <p class="menu-price">6,500원</p>
-          </li>
-          <li class="menu-card reveal">
-            <div class="menu-photo">
-              <img src="images/lemon-ade.jpg" alt="줄무늬 빨대를 꽂은 레몬 에이드" loading="lazy">
-            </div>
-            <h3 class="menu-name">레몬 에이드</h3>
-            <p class="menu-desc">직접 담근 레몬청으로 만든 상큼한 에이드</p>
-            <p class="menu-price">6,000원</p>
-          </li>
-          <li class="menu-card reveal">
-            <div class="menu-photo">
-              <img src="images/strawberry-latte.jpg" alt="딸기를 올린 딸기 라떼" loading="lazy">
-            </div>
-            <h3 class="menu-name">딸기 라떼</h3>
-            <p class="menu-desc">생딸기를 갈아 넣은 부드러운 라떼</p>
-            <p class="menu-price">6,500원</p>
-          </li>
-          <li class="menu-card reveal">
-            <div class="menu-photo">
-              <img src="images/tiramisu.jpg" alt="초콜릿을 올린 티라미수" loading="lazy">
-            </div>
-            <h3 class="menu-name">티라미수</h3>
-            <p class="menu-desc">마스카포네 크림과 진한 초콜릿</p>
-            <p class="menu-price">7,000원</p>
-          </li>
-        </ul>
+        <!-- 메뉴 카드는 Supabase의 menus 테이블에서 불러와 js/menu.js가 여기에 채워요 -->
+        <ul class="menu-grid" id="menuGrid"></ul>
+
+        <!-- 불러오는 중 / 오류 / 메뉴 없음 안내 -->
+        <p class="menu-status" id="menuStatus" role="status">메뉴를 불러오는 중이에요…</p>
+
+        <!-- 페이지 버튼 (메뉴가 12개를 넘을 때만 보여요) -->
+        <nav class="pagination" id="menuPagination" aria-label="메뉴 페이지" hidden></nav>
       </div>
     </section>
 
@@ -155,6 +117,25 @@
 
     <p class="copyright">© 2026 MELLOW BEAN</p>
   </footer>
+
+  <!-- 메뉴 상세 팝업 (메뉴 카드를 누르면 열려요) -->
+  <dialog class="menu-modal" id="menuModal" aria-labelledby="menuModalName">
+    <div class="menu-modal-inner">
+      <button class="menu-modal-close" id="menuModalClose" type="button" aria-label="닫기">
+        <span aria-hidden="true">×</span>
+      </button>
+      <div class="menu-modal-photo">
+        <img id="menuModalImage" src="" alt="">
+      </div>
+      <div class="menu-modal-body">
+        <p class="section-label">MENU</p>
+        <h3 class="menu-modal-name" id="menuModalName"></h3>
+        <p class="menu-modal-price" id="menuModalPrice"></p>
+        <p class="menu-modal-desc" id="menuModalDesc"></p>
+        <p class="menu-modal-detail" id="menuModalDetail"></p>
+      </div>
+    </div>
+  </dialog>
 
 </body>
 </html>

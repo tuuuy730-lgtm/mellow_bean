@@ -207,6 +207,7 @@ function openMenuModal(menu) {
   detail.hidden = !menu.detail;
 
   document.documentElement.classList.add('modal-open');  // 뒤 페이지 스크롤 막기
+  prepareMenuActions(menu);   // 찜하기·장바구니 버튼 준비 (js/shop.js)
   modal.showModal();
 }
 

@@ -7,12 +7,13 @@
   <meta name="description" content="한 잔씩 천천히 내리는 커피, MELLOW BEAN 카페">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="css/style.css">
-  <!-- 아래 순서대로 실행돼요: Supabase 라이브러리 → 연결 정보 → 연결 → 공통 효과 → 로그인 상태 → 메뉴 -->
+  <!-- 아래 순서대로 실행돼요: Supabase 라이브러리 → 연결 정보 → 연결 → 공통 효과 → 로그인 상태 → 찜·장바구니 → 메뉴 -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" defer></script>
   <script src="js/supabase-config.js" defer></script>
   <script src="js/supabase-client.js" defer></script>
   <script src="js/script.js" defer></script>
   <script src="js/auth.js" defer></script>
+  <script src="js/shop.js" defer></script>
   <script src="js/menu.js" defer></script>
 </head>
 <body>
@@ -30,6 +31,7 @@
       <div class="header-auth">
         <a class="header-auth-link" href="login.html#signupForm" data-auth="out">회원가입</a>
         <a class="header-auth-button" href="login.html" data-auth="out">로그인</a>
+        <a class="header-auth-link" href="mypage.html" data-auth="in" hidden>마이페이지</a>
         <button class="header-auth-button" id="logoutButton" type="button" data-auth="in" hidden>로그아웃</button>
       </div>
     </div>
@@ -141,6 +143,11 @@
         <p class="menu-modal-price" id="menuModalPrice"></p>
         <p class="menu-modal-desc" id="menuModalDesc"></p>
         <p class="menu-modal-detail" id="menuModalDetail"></p>
+        <div class="menu-modal-actions">
+          <button class="action-button" id="wishButton" type="button" aria-pressed="false">♡ 찜하기</button>
+          <button class="action-button" id="cartButton" type="button">장바구니 담기</button>
+        </div>
+        <p class="form-message" id="shopMessage" role="status"></p>
       </div>
     </div>
   </dialog>

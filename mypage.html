@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>마이페이지 | MELLOW BEAN</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mypage.css">
+  <!-- 아래 순서대로 실행돼요: Supabase 라이브러리 → 연결 정보 → 연결 → 로그인 상태 → 마이페이지 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" defer></script>
+  <script src="js/supabase-config.js" defer></script>
+  <script src="js/supabase-client.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/mypage.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header is-scrolled">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">MELLOW BEAN</a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="index.html#menu">MENU</a>
+        <a href="index.html#space">SPACE</a>
+        <a href="index.html#contact">CONTACT</a>
+      </nav>
+      <div class="header-auth">
+        <a class="header-auth-link" href="mypage.html" data-auth="in" aria-current="page" hidden>마이페이지</a>
+        <button class="header-auth-button" id="logoutButton" type="button" data-auth="in" hidden>로그아웃</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container mypage">
+    <div class="section-head">
+      <p class="section-label">MY PAGE</p>
+      <h1 class="section-title">마이페이지</h1>
+    </div>
+
+    <p class="form-message" id="pageMessage" role="status">로그인 상태를 확인하고 있어요…</p>
+
+    <!-- 로그인이 확인된 뒤에만 보여요 -->
+    <div id="mypageContent" hidden>
+
+      <section class="my-section" aria-labelledby="nicknameTitle">
+        <h2 class="my-title" id="nicknameTitle">닉네임</h2>
+        <form class="my-form" id="nicknameForm" method="post">
+          <label for="nickname">닉네임 (20자까지)</label>
+          <input id="nickname" name="nickname" type="text" maxlength="20" autocomplete="nickname" required>
+          <button class="action-button" type="submit">닉네임 저장</button>
+          <p class="form-message" role="status"></p>
+        </form>
+      </section>
+
+      <section class="my-section" aria-labelledby="emailTitle">
+        <h2 class="my-title" id="emailTitle">이메일</h2>
+        <form class="my-form" id="emailForm" method="post">
+          <label for="email">로그인에 쓰는 이메일</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+          <button class="action-button" type="submit">이메일 변경</button>
+          <p class="form-message" role="status"></p>
+        </form>
+      </section>
+
+      <section class="my-section" aria-labelledby="wishTitle">
+        <h2 class="my-title" id="wishTitle">찜한 내역</h2>
+        <div>
+          <ul class="my-list" id="wishList"></ul>
+          <p class="form-message" id="wishMessage" role="status"></p>
+        </div>
+      </section>
+
+      <section class="my-section" aria-labelledby="cartTitle">
+        <h2 class="my-title" id="cartTitle">장바구니</h2>
+        <div>
+          <ul class="my-list" id="cartList"></ul>
+          <p class="cart-total" id="cartTotal" hidden></p>
+          <p class="form-message" id="cartMessage" role="status"></p>
+        </div>
+      </section>
+
+      <section class="my-section" aria-labelledby="shippingTitle">
+        <h2 class="my-title" id="shippingTitle">배송정보</h2>
+        <form class="my-form" id="shippingForm" method="post">
+          <label for="recipient">받는 사람</label>
+          <input id="recipient" name="recipient" type="text" maxlength="30" autocomplete="name">
+
+          <label for="phone">연락처</label>
+          <input id="phone" name="phone" type="tel" maxlength="20" autocomplete="tel" pattern="[0-9\-]{9,13}" title="숫자와 -만 입력해 주세요">
+
+          <label for="postcode">우편번호</label>
+          <input id="postcode" name="postcode" type="text" inputmode="numeric" maxlength="5" autocomplete="postal-code" pattern="[0-9]{5}" title="숫자 5자리로 입력해 주세요">
+
+          <label for="address">주소</label>
+          <input id="address" name="address" type="text" maxlength="200" autocomplete="address-line1">
+
+          <label for="addressDetail">상세 주소</label>
+          <input id="addressDetail" name="address_detail" type="text" maxlength="100" autocomplete="address-line2">
+
+          <label for="deliveryMemo">배송 요청사항</label>
+          <input id="deliveryMemo" name="delivery_memo" type="text" maxlength="100">
+
+          <button class="action-button" type="submit">배송정보 저장</button>
+          <p class="form-message" role="status"></p>
+        </form>
+      </section>
+
+    </div>
+  </main>
+
+</body>
+</html>

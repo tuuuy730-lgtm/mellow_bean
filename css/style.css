@@ -167,6 +167,83 @@ ul {
   opacity: 1;
 }
 
+/* 오른쪽 끝: 회원가입 · 로그인 / 로그아웃 */
+.header-auth {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-auth-link,
+.header-auth-button {
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.header-auth-link {
+  padding: 10px 0;
+}
+
+.header-auth-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.header-auth-button {
+  padding: 10px 24px;
+  border: 1px solid currentColor;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.header-auth-button:hover {
+  background: var(--color-text);
+  border-color: var(--color-text);
+  color: var(--color-bg);
+}
+
+.header-auth [hidden] {
+  display: none;
+}
+
+/* 모바일: 첫 줄은 로고 + 로그인, 둘째 줄은 메뉴 링크 */
+@media (max-width: 767px) {
+  html {
+    scroll-padding-top: 100px;
+  }
+
+  .site-header {
+    height: auto;
+  }
+
+  .site-header .header-inner {
+    flex-wrap: wrap;
+    padding-top: 10px;
+  }
+
+  .site-header .nav {
+    order: 1;
+    width: 100%;
+    gap: 24px;
+  }
+}
+
+/* 태블릿부터: 로고는 왼쪽, 나머지는 오른쪽에 모으기 */
+@media (min-width: 768px) {
+  .site-header .nav {
+    margin-left: auto;
+    margin-right: 32px;
+  }
+
+  .header-auth-button {
+    padding: 14px 32px;
+  }
+}
+
 /* ---------- 5. 첫 화면 ---------- */
 .hero {
   position: relative;

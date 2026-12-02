@@ -9,5 +9,5 @@
    방문자는 "판매 중인 메뉴 읽기"만 할 수 있어요.
    ========================================================== */
 
-const SUPABASE_URL = '여기에_Project_URL_붙여넣기';       // 예) https://abcdefgh.supabase.co
-const SUPABASE_KEY = '여기에_공개용_키_붙여넣기';          // 예) sb_publishable_... 또는 eyJhbGciOi...
+const SUPABASE_URL = 'https://vnxqbvrybzttiigctchy.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_hmijVyJiv7GYcPzHDtJw3A_O1Hj8VIe';

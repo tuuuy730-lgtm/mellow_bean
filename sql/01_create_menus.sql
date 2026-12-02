@@ -34,6 +34,9 @@ create table if not exists menus (
 --    메뉴 추가·수정·삭제는 Supabase 화면(SQL Editor, Table Editor)에서만 가능해요.
 alter table menus enable row level security;
 
+-- 사이트가 메뉴를 읽을 수 있게 허용 (읽기만! 추가·수정·삭제 권한은 주지 않아요)
+grant select on public.menus to anon, authenticated;
+
 drop policy if exists "누구나 판매 중인 메뉴 보기" on menus;
 create policy "누구나 판매 중인 메뉴 보기"
   on menus

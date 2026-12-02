@@ -30,8 +30,7 @@ async function loadMenus() {
   }
 
   try {
-    const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-    const { data, error } = await client
+    const { data, error } = await supabaseClient   // js/supabase-client.js 에서 만든 연결
       .from('menus')
       .select('*')
       .eq('is_available', true)
